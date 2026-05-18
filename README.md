@@ -1,4 +1,3 @@
-```markdown
 # Shishu-Sneh AI 👶💖
 
 ## Android Healthcare Application for Mother and Baby Care
@@ -25,11 +24,13 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 
 ## ✅ Growth Tracker
 - Monthly baby weight and height tracking
+- Graph visualization using MPAndroidChart
 - Simple healthcare monitoring
 
 ## ✅ Vaccination Reminder
 - Displays upcoming vaccines
 - Reminder support for important immunizations
+- Vaccination schedule guidance
 
 ## ✅ Milestone Checklist
 - Track baby developmental activities
@@ -41,13 +42,16 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 ## ✅ AI Health Tips
 - Daily baby care and nutrition tips
 - Mother healthcare guidance
+- Kannada healthcare tips support
 
 ## ✅ Emergency Support
 - Quick emergency healthcare support screen
+- Ambulance and hospital guidance
 
 ## ✅ Mother-Friendly UI
 - Soft pink healthcare theme
 - Simple and easy navigation
+- User-friendly healthcare dashboard
 
 ---
 
@@ -73,7 +77,8 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
    - View vaccination reminders
    - Check milestones
    - Read AI healthcare tips
-   - Access profile section
+   - Access emergency support
+   - Manage profile section
 
 ---
 
@@ -83,6 +88,7 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 - Support proper nutrition and breastfeeding guidance
 - Improve healthcare accessibility for rural mothers
 - Promote baby growth monitoring
+- Increase awareness about child healthcare
 
 ---
 
@@ -91,6 +97,8 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 - Growth tracking over multiple months
 - Automatic reminder scheduling
 - Clean and user-friendly healthcare UI
+- Easy navigation for mothers
+- Simple healthcare monitoring system
 
 ---
 
@@ -101,32 +109,54 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 - Cloud data synchronization
 - AI chatbot support
 - Notification system improvements
+- Voice assistant integration
 
 ---
 
-# 📷 Screens Included
+# 📸 Application Screenshots
 
-- Login Screen
-- OTP Verification
-- Home Dashboard
-- Growth Tracker
-- Vaccination Reminder
-- Milestone Checklist
-- Profile Section
+## Splash Screen
+![Splash](screenshots/splash.png)
+
+## Login Screen
+![Login](screenshots/login.png)
+
+## OTP Verification
+![OTP](screenshots/otp.png)
+
+## Home Dashboard
+![Home](screenshots/home.png)
+
+## Vaccination Reminder
+![Vaccination](screenshots/vaccination.png)
+
+## Growth Tracker
+![Growth](screenshots/growth.png)
+
+## AI Health Tips
+![Health Tips](screenshots/healthtips.png)
+
+## Kannada Health Tips
+![Kannada Tips](screenshots/kannada_tips.png)
+
+## Emergency Support
+![Emergency](screenshots/emergency.png)
+
+## Milestone Tracker
+![Milestones](screenshots/milestones.png)
 
 ---
 
 # 🔗 GitHub Repository
 
-Repository Link:
+Repository Link:  
 https://github.com/sandhyamunisawy333-ops/ShishuSnehAI
 
 ---
 
 # 📦 APK Download
 
-Live APK Link:
-(Add your Google Drive APK link here)
+[Download Shishu-Sneh AI APK](https://drive.google.com/file/d/1vgX5BopRAIEgjYtC0sB9siPKvcjpYLUj/view?usp=drive_link)
 
 ---
 
@@ -141,4 +171,3 @@ MVJ College of Engineering
 # 📄 License
 
 This project is developed for educational and healthcare awareness purposes.
-```
