@@ -1,57 +1,61 @@
 # Shishu-Sneh AI 👶💖
 
-## Android Healthcare Application for Mother and Baby Care
-
-Shishu-Sneh AI is an Android healthcare application developed using Kotlin and Firebase to support new mothers in tracking baby growth, vaccination schedules, developmental milestones, and health guidance during the baby’s first year.
-
-The application is designed especially for rural and village mothers who may not have continuous medical guidance after leaving the hospital.
+Android healthcare application for baby growth tracking, vaccination reminders, and mother support using Kotlin, Firebase, and AI-powered healthcare guidance.
 
 ---
 
-# 📌 Problem Statement
+## 📌 Problem Statement
 
-New mothers in villages often stop exclusive breastfeeding early because of myths, lack of awareness, or work pressure. They also struggle to monitor baby growth, vaccination schedules, and developmental milestones after discharge from hospitals.
+New mothers in villages often stop **Exclusive Breastfeeding** early because of myths, lack of awareness, or return-to-work pressure. After leaving the hospital, many parents do not have a proper system to track their baby’s **weight gain**, **vaccination schedules**, and **development milestones**.
 
-Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that provides reminders, baby growth tracking, nutrition guidance, and milestone monitoring.
+Shishu-Sneh AI aims to provide simple digital healthcare support for mothers and babies during the baby’s first year.
 
 ---
 
-# 🌟 Features
+# 🌟 Project Vision
+
+Shishu-Sneh AI acts as a **“Baby’s First Year Guide”** and a digital healthcare companion for mothers.
+
+The app helps parents:
+- Track baby growth and development
+- Receive vaccination reminders
+- Learn baby care and nutrition tips
+- Monitor developmental milestones
+- Access healthcare guidance in a simple and user-friendly way
+
+---
+
+# 📱 Features
 
 ## ✅ OTP Login Authentication
-- Firebase Phone Authentication
-- Secure login using OTP verification
+- Secure phone number login using Firebase Authentication
+- OTP verification support
 
 ## ✅ Growth Tracker
-- Monthly baby weight and height tracking
-- Graph visualization using MPAndroidChart
-- Simple healthcare monitoring
+- Track baby weight and height
+- View growth progress over time
+- Simple healthcare monitoring system
 
 ## ✅ Vaccination Reminder
-- Displays upcoming vaccines
-- Reminder support for important immunizations
-- Vaccination schedule guidance
-
-## ✅ Milestone Checklist
-- Track baby developmental activities
-- Example:
-  - Holding head up
-  - Smiling
-  - Crawling
+- Reminder alerts for upcoming vaccines
+- Displays vaccine dates and diseases prevented
 
 ## ✅ AI Health Tips
-- Daily baby care and nutrition tips
-- Mother healthcare guidance
-- Kannada healthcare tips support
+- Daily baby care and nutrition guidance
+- Helpful healthcare suggestions for mothers
+
+## ✅ Milestone Checklist
+- Track developmental milestones
+- Example:
+  - Baby smiling
+  - Holding head up
+  - Crawling progress
 
 ## ✅ Emergency Support
-- Quick emergency healthcare support screen
-- Ambulance and hospital guidance
+- Quick access to emergency healthcare contacts
 
-## ✅ Mother-Friendly UI
-- Soft pink healthcare theme
-- Simple and easy navigation
-- User-friendly healthcare dashboard
+## ✅ Multi-language Support
+- Kannada healthcare tips support included
 
 ---
 
@@ -60,80 +64,89 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 - Kotlin
 - Android Studio
 - Firebase Authentication
+- Firebase Realtime Database
 - Room Database
 - WorkManager
 - MPAndroidChart
-- XML Layouts
-- Material UI Components
+- XML UI Design
 
 ---
 
-# 📱 App Workflow
+# 📊 Technical Implementation
 
-1. User logs in using phone OTP.
-2. Home dashboard opens.
-3. Mother can:
-   - Track baby growth
-   - View vaccination reminders
-   - Check milestones
-   - Read AI healthcare tips
-   - Access emergency support
-   - Manage profile section
+| Feature | Technology Used |
+|---|---|
+| Authentication | Firebase OTP Login |
+| Local Storage | Room Database |
+| Notifications | WorkManager |
+| Charts | MPAndroidChart |
+| UI Design | XML + Material Design |
+| Backend Support | Firebase |
+
+---
+
+# 👩‍👦 App User Flow
+
+1. User logs in using OTP authentication
+2. Mother enters baby details
+3. Track baby growth monthly
+4. Receive vaccination reminders
+5. View AI healthcare tips
+6. Monitor developmental milestones
+7. Access emergency healthcare support
 
 ---
 
 # 🎯 Impact Goals
 
-- Reduce infant mortality through vaccination awareness
-- Support proper nutrition and breastfeeding guidance
-- Improve healthcare accessibility for rural mothers
-- Promote baby growth monitoring
-- Increase awareness about child healthcare
+- Reduce infant mortality through timely vaccination reminders
+- Improve awareness about child nutrition
+- Support rural and village mothers
+- Promote healthy baby development
+- Provide accessible healthcare guidance
 
 ---
 
-# 📊 Success Criteria
+# ✅ Success Criteria
 
-- Growth tracking over multiple months
-- Automatic reminder scheduling
-- Clean and user-friendly healthcare UI
-- Easy navigation for mothers
-- Simple healthcare monitoring system
+- Growth chart shows baby progress clearly
+- Vaccination reminders work automatically
+- User-friendly and mother-friendly UI
+- Simple healthcare support system for daily usage
+
+---
+
+# 📸 Application Screenshots
+
+- Splash Screen
+- OTP Login
+- Home Dashboard
+- Growth Tracker
+- Vaccination Reminder
+- AI Health Tips
+- Milestone Checklist
+- Emergency Support
 
 ---
 
 # 🚀 Future Enhancements
 
-- Multi-language support
-- Real-time doctor consultation
-- Cloud data synchronization
-- AI chatbot support
-- Notification system improvements
-- Voice assistant integration
-
----
-
-# 🔗 GitHub Repository
-
-Repository Link:  
-https://github.com/sandhyamunisawy333-ops/ShishuSnehAI
-
----
-
-# 📦 APK Download
-
-[Download Shishu-Sneh AI APK](https://drive.google.com/file/d/1vgX5BopRAIEgjYtC0sB9siPKvcjpYLUj/view?usp=drive_link)
+- AI Chatbot for baby care support
+- Doctor consultation integration
+- Voice assistant support
+- Multi-language healthcare guidance
+- Cloud backup support
 
 ---
 
 # 👩‍💻 Developer
 
-Sandhya M  
+**Sandhya M**  
 B.E. Information Science & Engineering  
 MVJ College of Engineering
 
 ---
 
-# 📄 License
+# 🔗 GitHub Repository
 
-This project is developed for educational and healthcare awareness purposes.
+Shishu-Sneh AI Healthcare Application using Kotlin and Firebase.
