@@ -113,40 +113,6 @@ Shishu-Sneh AI helps mothers by acting as a digital healthcare assistant that pr
 
 ---
 
-# 📸 Application Screenshots
-
-## Splash Screen
-![Splash](screenshots/splash.png)
-
-## Login Screen
-![Login](screenshots/login.png)
-
-## OTP Verification
-![OTP](screenshots/otp.png)
-
-## Home Dashboard
-![Home](screenshots/home.png)
-
-## Vaccination Reminder
-![Vaccination](screenshots/vaccination.png)
-
-## Growth Tracker
-![Growth](screenshots/growth.png)
-
-## AI Health Tips
-![Health Tips](screenshots/healthtips.png)
-
-## Kannada Health Tips
-![Kannada Tips](screenshots/kannada_tips.png)
-
-## Emergency Support
-![Emergency](screenshots/emergency.png)
-
-## Milestone Tracker
-![Milestones](screenshots/milestones.png)
-
----
-
 # 🔗 GitHub Repository
 
 Repository Link:  
