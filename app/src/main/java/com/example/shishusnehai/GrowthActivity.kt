@@ -1,7 +1,9 @@
 package com.example.shishusnehai
 
 import android.content.Intent
+import android.content.Intent
 import android.content.SharedPreferences
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuth
 import android.os.Bundle
 import android.widget.Button
@@ -17,7 +19,17 @@ class GrowthActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (FirebaseAuth.getInstance().currentUser == null) {\n            startActivity(Intent(this, MainActivity::class.java))\n            finish()\n            return\n        }\n        setContentView(R.layout.activity_growth)
+        if (FirebaseAuth.getInstance().currentUser == null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+        if (FirebaseAuth.getInstance().currentUser == null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+        setContentView(R.layout.activity_growth)
 
         val etMonth =
             findViewById<EditText>(R.id.etMonth)
@@ -35,10 +47,7 @@ class GrowthActivity : AppCompatActivity() {
             findViewById<BarChart>(R.id.barChart)
 
         val sharedPreferences: SharedPreferences =
-            getSharedPreferences(
-                "GrowthData",
-                MODE_PRIVATE
-            )
+            AccountPreferences.current(this, "GrowthData") ?: return
 
         btnTrack.setOnClickListener {
 
