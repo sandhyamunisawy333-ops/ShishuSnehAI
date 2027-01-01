@@ -118,14 +118,27 @@ The app helps parents:
 
 # 📸 Application Screenshots
 
-- Splash Screen
-- OTP Login
-- Home Dashboard
-- Growth Tracker
-- Vaccination Reminder
-- AI Health Tips
-- Milestone Checklist
-- Emergency Support
+### Getting started
+
+| Splash screen | Login | OTP verification |
+|---|---|---|
+| ![Splash screen](splash.png) | ![Login screen](login.png) | ![OTP verification screen](otp.png) |
+
+### Baby care
+
+| Home | Growth tracker | Milestones |
+|---|---|---|
+| ![Home screen](home.png) | ![Growth tracker](growth.png) | ![Milestone checklist](milestone.png) |
+
+### Reminders and tips
+
+| Vaccination | Health tips | Kannada tips |
+|---|---|---|
+| ![Vaccination reminders](vaccination.png) | ![Health tips](healthtips.png) | ![Kannada tips](kannadatips.png) |
+
+### Emergency support
+
+![Emergency support](emergency.png)
 
 ---
 
