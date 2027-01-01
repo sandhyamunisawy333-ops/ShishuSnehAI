@@ -51,8 +51,13 @@ class GrowthActivity : AppCompatActivity() {
 
             if (
                 month != null &&
+                month in 1..6 &&
                 weight != null &&
-                height != null
+                weight.isFinite() &&
+                weight > 0f &&
+                height != null &&
+                height.isFinite() &&
+                height > 0f
             ) {
 
                 val editor =
@@ -85,7 +90,7 @@ class GrowthActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this,
-                    "Enter Valid Data",
+                    "Month must be 1-6; weight and height must be positive numbers.",
                     Toast.LENGTH_SHORT
                 ).show()
             }
