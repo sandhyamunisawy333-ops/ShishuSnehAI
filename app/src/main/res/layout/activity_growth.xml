@@ -24,7 +24,7 @@
             android:id="@+id/etWeight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Baby Weight"
+            android:hint="Enter positive baby weight"
             android:inputType="numberDecimal"
             android:layout_marginBottom="20dp"/>
 
@@ -32,7 +32,7 @@
             android:id="@+id/etHeight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Baby Height"
+            android:hint="Enter positive baby height"
             android:inputType="numberDecimal"
             android:layout_marginBottom="20dp"/>
 
@@ -48,7 +48,7 @@
             android:id="@+id/btnTrack"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SHOW GRAPH"
+            android:text="SAVE GROWTH DATA"
             android:backgroundTint="#E91E63"
             android:textColor="#FFFFFF"
             android:layout_marginBottom="30dp"/>
