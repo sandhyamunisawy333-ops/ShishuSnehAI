@@ -1,9 +1,7 @@
 package com.example.shishusnehai
 
 import android.content.Intent
-import android.content.Intent
 import android.content.SharedPreferences
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuth
 import android.os.Bundle
 import android.widget.Button
@@ -19,11 +17,6 @@ class GrowthActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (FirebaseAuth.getInstance().currentUser == null) {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-            return
-        }
         if (FirebaseAuth.getInstance().currentUser == null) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
