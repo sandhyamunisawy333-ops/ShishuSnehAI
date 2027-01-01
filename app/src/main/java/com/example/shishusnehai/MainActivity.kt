@@ -15,91 +15,56 @@ import com.google.firebase.auth.PhoneAuthProvider
 import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
-
     private lateinit var auth: FirebaseAuth
-    private var verificationId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-
         auth = FirebaseAuth.getInstance()
 
-        // Redirect if already logged in
         if (auth.currentUser != null) {
-            startActivity(Intent(this, HomeActivity::class.java))
-            finish()
+            openHome()
+            return
         }
 
         val etPhone = findViewById<EditText>(R.id.etPhone)
-        val btnSendOtp = findViewById<Button>(R.id.btnSendOtp)
-
-        btnSendOtp.setOnClickListener {
-            val phoneNumber = etPhone.text.toString().trim()
-            if (phoneNumber.isNotEmpty() && phoneNumber.length >= 10) {
-                // Prepend country code (+91 for India) if not already present
-                val fullNumber = if (phoneNumber.startsWith("+")) phoneNumber else "+91$phoneNumber"
-                startPhoneNumberVerification(fullNumber)
+        findViewById<Button>(R.id.btnSendOtp).setOnClickListener {
+            val entered = etPhone.text.toString().trim().replace(" ", "").replace("-", "")
+            val phoneNumber = when {
+                entered.startsWith("+") -> entered
+                entered.matches(Regex("\\d{10}")) -> "+91$entered"
+                else -> ""
+            }
+            if (phoneNumber.isEmpty()) {
+                Toast.makeText(this, "Enter a valid phone number with country code, or a 10-digit Indian number.", Toast.LENGTH_LONG).show()
             } else {
-                Toast.makeText(this, "Please enter a valid 10-digit phone number", Toast.LENGTH_SHORT).show()
+                startPhoneNumberVerification(phoneNumber)
             }
         }
     }
 
-    private fun startPhoneNumberVerification(
-        phoneNumber: String
-    ) {
-
-        if (phoneNumber == "+919876543210") {
-
-            val intent =
-                Intent(
-                    this,
-                    OtpActivity::class.java
-                )
-
-            intent.putExtra(
-                "verificationId",
-                "TEST_OTP"
-            )
-
-            startActivity(intent)
-
-            Toast.makeText(
-                this,
-                "Test OTP Sent",
-                Toast.LENGTH_SHORT
-            ).show()
-
-        } else {
-
-            Toast.makeText(
-                this,
-                "Use Test Number Only",
-                Toast.LENGTH_LONG
-            ).show()
-        }
+    private fun startPhoneNumberVerification(phoneNumber: String) {
+        val options = PhoneAuthOptions.newBuilder(auth)
+            .setPhoneNumber(phoneNumber)
+            .setTimeout(60L, TimeUnit.SECONDS)
+            .setActivity(this)
+            .setCallbacks(callbacks)
+            .build()
+        PhoneAuthProvider.verifyPhoneNumber(options)
+        Toast.makeText(this, "Sending verification code…", Toast.LENGTH_SHORT).show()
     }
 
     private val callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-
         override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-            // Instant verification or auto-retrieval
             signInWithPhoneAuthCredential(credential)
         }
 
         override fun onVerificationFailed(e: FirebaseException) {
             Log.e("MainActivity", "Verification failed", e)
-            Toast.makeText(this@MainActivity, "Verification failed: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this@MainActivity, "Verification failed: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
         }
 
-        override fun onCodeSent(
-            verificationId: String,
-            token: PhoneAuthProvider.ForceResendingToken
-        ) {
-            this@MainActivity.verificationId = verificationId
-            
-            // Navigate to OtpActivity and pass verificationId
+        override fun onCodeSent(verificationId: String, token: PhoneAuthProvider.ForceResendingToken) {
             val intent = Intent(this@MainActivity, OtpActivity::class.java)
             intent.putExtra("verificationId", verificationId)
             startActivity(intent)
@@ -107,16 +72,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential) {
-        auth.signInWithCredential(credential)
-            .addOnCompleteListener(this) { task ->
-                if (task.isSuccessful) {
-                    val intent = Intent(this, HomeActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                    finish()
-                } else {
-                    Toast.makeText(this, "Sign-in failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
-                }
-            }
+        auth.signInWithCredential(credential).addOnCompleteListener(this) { task ->
+            if (task.isSuccessful) openHome()
+            else Toast.makeText(this, "Sign-in failed: ${task.exception?.localizedMessage}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun openHome() {
+        val intent = Intent(this, HomeActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        startActivity(intent)
+        finish()
     }
 }

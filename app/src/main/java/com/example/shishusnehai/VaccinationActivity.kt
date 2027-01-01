@@ -1,7 +1,9 @@
 package com.example.shishusnehai
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.content.SharedPreferences
+import com.google.firebase.auth.FirebaseAuth
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -13,6 +15,11 @@ class VaccinationActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (FirebaseAuth.getInstance().currentUser == null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
         setContentView(R.layout.activity_vaccination)
 
         val txtSelectedDate =
@@ -25,10 +32,7 @@ class VaccinationActivity : AppCompatActivity() {
             findViewById<Button>(R.id.btnReminder)
 
         val sharedPreferences: SharedPreferences =
-            getSharedPreferences(
-                "VaccinationData",
-                MODE_PRIVATE
-            )
+            AccountPreferences.current(this, "VaccinationData") ?: return
 
         txtSelectedDate.text =
             sharedPreferences.getString(
@@ -83,13 +87,10 @@ class VaccinationActivity : AppCompatActivity() {
         btnReminder.setOnClickListener {
 
             val profilePreferences =
-                getSharedPreferences(
-                    "MotherBabyData",
-                    MODE_PRIVATE
-                )
+                AccountPreferences.current(this, "MotherBabyData")
 
             val dob =
-                profilePreferences.getString(
+                profilePreferences?.getString(
                     "dob",
                     "Not Available"
                 )
