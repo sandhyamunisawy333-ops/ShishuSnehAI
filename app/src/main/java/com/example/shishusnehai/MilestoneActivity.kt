@@ -1,6 +1,8 @@
 package com.example.shishusnehai
 
+import android.content.Intent
 import android.content.SharedPreferences
+import com.google.firebase.auth.FirebaseAuth
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -11,7 +13,7 @@ class MilestoneActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_milestone)
+        if (FirebaseAuth.getInstance().currentUser == null) {\n            startActivity(Intent(this, MainActivity::class.java))\n            finish()\n            return\n        }\n        setContentView(R.layout.activity_milestone)
 
         val cbSmile =
             findViewById<CheckBox>(R.id.cbSmile)
